@@ -1,1 +1,33 @@
 /* You can add global styles to this file, and also import other style files */
+@use "tailwindcss";
+
+:root {
+  --amber-glow: #ff9f1cff;
+  --honey-bronze: #ffbf69ff;
+  --white: #ffffffff;
+  --frozen-water: #cbf3f0ff;
+  --light-sea-green: #2ec4b6ff;
+  --text-dark: #111827;
+  --text-muted: #6b7280;
+}
+
+@theme {
+  --color-amber-glow: #ff9f1cff;
+  --color-honey-bronze: #ffbf69ff;
+  --color-frozen-water: #cbf3f0ff;
+  --color-light-sea-green: #2ec4b6ff;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  background-color: #f8fafc;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}

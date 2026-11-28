@@ -1,0 +1,141 @@
+<header class="w-full bg-white shadow-sm sticky top-0 z-50">
+  <!-- 1. Top Utility Strip (Frozen Water) -->
+  <div class="bg-frozen-water text-slate-900 border-b border-teal-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
+      <span>{{ cfg().topBarTagline }}</span>
+
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1.5">
+          <label for="nav-currency" class="text-slate-700">{{ cfg().currencyLabel }}</label>
+          <select
+            id="nav-currency"
+            [ngModel]="selectedCurrency()"
+            (ngModelChange)="onCurrencyChange($event)"
+            class="bg-white/80 border border-teal-300 rounded px-1.5 py-0.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-light-sea-green cursor-pointer"
+          >
+            @for (curr of cfg().supportedCurrencies; track curr) {
+              <option [value]="curr">{{ curr }}</option>
+            }
+          </select>
+        </div>
+
+        @if (!auth.isLoggedIn()) {
+          <a routerLink="/auth/register" class="text-teal-900 font-semibold underline hover:text-amber-glow transition-colors">
+            {{ cfg().sellCtaText }}
+          </a>
+        } @else {
+          <span class="px-2 py-0.5 rounded bg-honey-bronze/50 text-slate-900 font-semibold">
+            {{ auth.currentUser()?.fullName }} ({{ auth.userRole() }})
+          </span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Main Centered-Logo Bar -->
+  <div class="border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 grid grid-cols-1 md:grid-cols-3 items-center gap-3">
+      <!-- Left: Search Input -->
+      <form (ngSubmit)="onSearch()" class="flex items-center max-w-xs w-full order-2 md:order-1">
+        <div class="flex w-full rounded-lg border border-slate-200 bg-slate-50 overflow-hidden focus-within:border-light-sea-green focus-within:bg-white transition-colors">
+          <input
+            type="text"
+            name="searchQuery"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+            [placeholder]="cfg().searchPlaceholder"
+            class="w-full px-3 py-1.5 text-xs bg-transparent text-slate-800 placeholder:text-slate-400 focus:outline-none"
+          />
+          <button
+            type="submit"
+            class="px-3 py-1.5 bg-light-sea-green text-white text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            {{ cfg().searchButtonText }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Center: Dynamic Brand Logo -->
+      <div class="flex items-center justify-center order-1 md:order-2">
+        <a routerLink="/" class="flex items-center gap-2.5 no-underline">
+          <img [src]="cfg().logoUrl" [alt]="cfg().brandName" class="h-10 w-auto object-contain rounded" />
+          <span class="font-heading font-bold text-xl tracking-tight text-slate-900">{{ cfg().brandName }}</span>
+        </a>
+      </div>
+
+      <!-- Right: Action Buttons -->
+      <div class="flex items-center justify-end gap-2 text-xs order-3">
+        @if (auth.isLoggedIn()) {
+          <a routerLink="/chat" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-semibold hover:bg-frozen-water transition-colors">
+            {{ cfg().navLabels.chat }}
+          </a>
+          <a routerLink="/cart" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-semibold hover:bg-frozen-water transition-colors">
+            {{ cfg().navLabels.cart }}
+          </a>
+          <button
+            type="button"
+            (click)="auth.logout()"
+            class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            {{ cfg().navLabels.logout }}
+          </button>
+        } @else {
+          <a routerLink="/auth/login" class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 font-semibold hover:border-light-sea-green hover:text-light-sea-green transition-colors">
+            {{ cfg().navLabels.login }}
+          </a>
+          <a routerLink="/auth/register" class="px-4 py-1.5 rounded-lg bg-amber-glow text-white font-semibold shadow-sm hover:bg-honey-bronze hover:text-slate-900 transition-colors">
+            {{ cfg().navLabels.register }}
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Sub-Navigation Strip (Centered) -->
+  <nav class="bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-slate-600">
+      <a routerLink="/" routerLinkActive="text-light-sea-green font-semibold" [routerLinkActiveOptions]="{ exact: true }" class="hover:text-light-sea-green transition-colors">
+        {{ cfg().navLabels.allProducts }}
+      </a>
+      <a routerLink="/" [queryParams]="{ type: 'B2C' }" class="hover:text-light-sea-green transition-colors">
+        {{ cfg().navLabels.b2c }}
+      </a>
+      <a routerLink="/" [queryParams]="{ type: 'B2B' }" class="hover:text-light-sea-green transition-colors">
+        {{ cfg().navLabels.b2b }}
+      </a>
+      <a routerLink="/" [queryParams]="{ type: 'C2C' }" class="hover:text-light-sea-green transition-colors">
+        {{ cfg().navLabels.c2c }}
+      </a>
+
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/wallet" routerLinkActive="text-light-sea-green font-semibold" class="hover:text-light-sea-green transition-colors">
+          {{ cfg().navLabels.wallet }}
+        </a>
+        <a routerLink="/orders" routerLinkActive="text-light-sea-green font-semibold" class="hover:text-light-sea-green transition-colors">
+          {{ cfg().navLabels.orders }}
+        </a>
+
+        @if (auth.userRole() === 'Merchant') {
+          <a routerLink="/merchant" routerLinkActive="text-amber-glow font-semibold" class="text-amber-glow font-semibold">
+            {{ cfg().navLabels.merchantPortal }}
+          </a>
+        }
+        @if (auth.userRole() === 'Affiliate') {
+          <a routerLink="/affiliate" routerLinkActive="text-amber-glow font-semibold" class="text-amber-glow font-semibold">
+            {{ cfg().navLabels.affiliatePortal }}
+          </a>
+        }
+        @if (auth.userRole() === 'PlatformPartner') {
+          <a routerLink="/partner" routerLinkActive="text-amber-glow font-semibold" class="text-amber-glow font-semibold">
+            {{ cfg().navLabels.partnerPortal }}
+          </a>
+        }
+        @if (auth.userRole() === 'SuperAdmin') {
+          <a routerLink="/admin" routerLinkActive="text-amber-glow font-semibold" class="text-amber-glow font-semibold">
+            {{ cfg().navLabels.superAdminPortal }}
+          </a>
+        }
+      }
+    </div>
+  </nav>
+</header>
