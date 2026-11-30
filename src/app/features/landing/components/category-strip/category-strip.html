@@ -18,7 +18,7 @@
       No categories found in database yet. Add categories via SuperAdmin Panel.
     </div>
   } @else {
-    <div [class]="categories().length >= 5 ? 'marquee-viewport' : 'py-3 overflow-x-auto'">
+    <div [class]="categories().length >= 5 ? 'marquee-viewport py-3' : 'py-3 overflow-x-auto'">
       <div [class]="categories().length >= 5 ? 'marquee-track' : 'flex gap-4 flex-wrap'">
         <!-- Track 1 (Always Shown) -->
         @for (cat of categories(); track cat.id + '-1') {

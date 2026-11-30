@@ -1,0 +1,227 @@
+<div [class.admin-dark]="isDarkMode()" class="min-h-screen flex bg-slate-50 text-slate-900 transition-colors duration-300">
+  <!-- LEFT OBSIDIAN SIDEBAR -->
+   <!-- LEFT BRAND SIDEBAR (Light Sea Green + White + Amber Glow) -->
+  <!-- LEFT CLEAN ENTERPRISE SIDEBAR -->
+  <aside
+    [class]="sidebarCollapsed() ? 'w-20' : 'w-64'"
+    class="no-scrollbar bg-white border-r border-slate-200 text-slate-700 flex flex-col justify-between shrink-0 transition-all duration-300 sticky top-0 h-screen overflow-y-auto"
+  >
+    <div>
+      <!-- Sidebar Top Brand -->
+      <div class="px-4 py-4 flex items-center justify-between border-b border-slate-100">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img [src]="cfg().logoUrl" [alt]="cfg().brandName" class="w-8 h-8 rounded-lg border border-slate-200 p-0.5 object-contain shrink-0" />
+          @if (!sidebarCollapsed()) {
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-heading font-bold text-sm text-slate-950 truncate">{{ cfg().brandName }}</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-glow/15 text-amber-glow text-[9px] font-bold uppercase">Admin</span>
+              </div>
+              <div class="text-[10px] text-slate-400 font-medium">Platform Authority</div>
+            </div>
+          }
+        </div>
+        <button
+          type="button"
+          (click)="toggleSidebar()"
+          class="text-slate-400 hover:text-slate-800 text-xs cursor-pointer p-1"
+          title="Toggle Sidebar"
+        >
+          {{ sidebarCollapsed() ? '&raquo;' : '&laquo;' }}
+        </button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="p-3 space-y-1 text-xs font-medium">
+        <!-- Dashboard -->
+        <a
+          routerLink="/admin"
+          routerLinkActive="bg-frozen-water/70 text-teal-950 font-bold"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline"
+        >
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0 text-light-sea-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke-width="2"/></svg>
+            @if (!sidebarCollapsed()) { <span>Dashboard</span> }
+          </span>
+        </a>
+
+        <!-- Shop Management -->
+        <button type="button" (click)="toggleDropdown('shops')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9l1-5h16l1 5M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9"/></svg>
+            @if (!sidebarCollapsed()) { <span>Shop Management</span> }
+          </span>
+          @if (!sidebarCollapsed()) {
+            <span class="px-1.5 py-0.5 rounded-full bg-honey-bronze/30 text-amber-950 text-[10px] font-bold">1</span>
+          }
+        </button>
+
+        <!-- Products -->
+        <a routerLink="/admin/products" routerLinkActive="bg-frozen-water/70 text-teal-950 font-bold" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            @if (!sidebarCollapsed()) { <span>Products</span> }
+          </span>
+          @if (!sidebarCollapsed()) {
+            <span class="px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">23</span>
+          }
+        </a>
+
+        <!-- Orders -->
+        <a routerLink="/admin/orders" routerLinkActive="bg-frozen-water/70 text-teal-950 font-bold" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            @if (!sidebarCollapsed()) { <span>Orders</span> }
+          </span>
+          @if (!sidebarCollapsed()) {
+            <span class="px-1.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow text-[10px] font-bold">10</span>
+          }
+        </a>
+
+        <!-- Conversations -->
+        <a routerLink="/chat" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline">
+          <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          @if (!sidebarCollapsed()) { <span>Conversations</span> }
+        </a>
+
+        <!-- HOMEPAGE DROPDOWN -->
+        <div>
+          <button
+            type="button"
+            (click)="toggleDropdown('homepage')"
+            class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-800 font-semibold bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0 text-light-sea-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              @if (!sidebarCollapsed()) { <span>Homepage</span> }
+            </span>
+            @if (!sidebarCollapsed()) {
+              <span class="text-[10px] text-slate-400">{{ openDropdown() === 'homepage' ? '&#9652;' : '&#9662;' }}</span>
+            }
+          </button>
+
+          @if (openDropdown() === 'homepage' && !sidebarCollapsed()) {
+            <div class="ml-5 mt-1 pl-3 border-l-2 border-slate-100 space-y-1">
+              <a
+                routerLink="/admin/homepage/categories"
+                routerLinkActive="bg-frozen-water text-teal-950 font-bold"
+                class="block py-2 px-2.5 rounded-lg text-[11px] text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline"
+              >
+                Categories &amp; Landing Shelves
+              </a>
+              <a
+                routerLink="/admin/homepage/hero"
+                routerLinkActive="bg-frozen-water text-teal-950 font-bold"
+                class="block py-2 px-2.5 rounded-lg text-[11px] text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline"
+              >
+                Hero Slides &amp; Banners
+              </a>
+            </div>
+          }
+        </div>
+
+        <!-- Users & Partners -->
+        <a routerLink="/admin/partners" routerLinkActive="bg-frozen-water/70 text-teal-950 font-bold" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline">
+          <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          @if (!sidebarCollapsed()) { <span>Users &amp; Partners</span> }
+        </a>
+
+        <!-- Referral Sellers -->
+        <a routerLink="/admin/affiliates" routerLinkActive="bg-frozen-water/70 text-teal-950 font-bold" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline">
+          <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          @if (!sidebarCollapsed()) { <span>Referral Sellers</span> }
+        </a>
+
+        <!-- Finance & Reports -->
+        <a routerLink="/admin/finance" routerLinkActive="bg-frozen-water/70 text-teal-950 font-bold" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline">
+          <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          @if (!sidebarCollapsed()) { <span>Finance &amp; Reports</span> }
+        </a>
+
+        <!-- Platform Settings -->
+        <a routerLink="/admin/settings" routerLinkActive="bg-frozen-water/70 text-teal-950 font-bold" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors no-underline">
+          <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg>
+          @if (!sidebarCollapsed()) { <span>Platform Settings</span> }
+        </a>
+      </nav>
+    </div>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="p-3 border-t border-slate-100 space-y-3">
+      @if (!sidebarCollapsed()) {
+        <div class="flex items-center justify-between text-[11px] font-semibold px-1">
+          <a routerLink="/merchant" class="flex items-center gap-1.5 text-slate-600 hover:text-light-sea-green no-underline">
+            <span class="w-2 h-2 rounded-full bg-light-sea-green"></span>
+            <span>Seller Hub &nearr;</span>
+          </a>
+          <a routerLink="/" class="flex items-center gap-1.5 text-slate-600 hover:text-amber-glow no-underline">
+            <span class="w-2 h-2 rounded-full bg-amber-glow"></span>
+            <span>Storefront &nearr;</span>
+          </a>
+        </div>
+      }
+
+      <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-100 rounded-xl p-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-frozen-water text-teal-950 font-bold text-xs flex items-center justify-center shrink-0">
+            {{ (auth.currentUser()?.fullName || 'S').charAt(0).toUpperCase() }}
+          </div>
+          @if (!sidebarCollapsed()) {
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate">{{ auth.currentUser()?.fullName || 'Administrator' }}</div>
+              <div class="text-[10px] text-slate-400 truncate">Platform Authority</div>
+            </div>
+          }
+        </div>
+        <button type="button" (click)="auth.logout()" class="text-slate-400 hover:text-red-500 p-1 cursor-pointer" title="Sign Out">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+  <!-- RIGHT MAIN CONSOLE -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- TOP CONSOLE HEADER -->
+    <header class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <button type="button" (click)="toggleSidebar()" class="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="font-heading font-bold text-sm text-slate-900">Management Platform Console</span>
+      </div>
+
+      <div class="flex items-center gap-2.5 text-xs">
+        <a routerLink="/" class="px-3 py-1.5 rounded-lg bg-amber-glow text-white font-semibold no-underline hover:bg-honey-bronze hover:text-slate-900 transition-colors">
+          Storefront
+        </a>
+                <button
+          type="button"
+          (click)="toggleDarkMode()"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 font-semibold hover:border-light-sea-green flex items-center gap-1.5 cursor-pointer transition-colors"
+          title="Toggle Dark / Light Mode"
+        >
+          @if (isDarkMode()) {
+            <svg class="w-3.5 h-3.5 text-amber-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <span>Light</span>
+          } @else {
+            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <span>Dark</span>
+          }
+        </button>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-frozen-water text-teal-950 font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-sea-green"></span>
+          Platform Authority
+        </span>
+        <button type="button" (click)="auth.logout()" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 font-semibold hover:bg-red-50 cursor-pointer transition-colors">
+          Sign Out
+        </button>
+      </div>
+    </header>
+
+    <!-- PAGE WORKSPACE -->
+    <div class="p-6 flex-1">
+      <router-outlet />
+    </div>
+  </div>
+</div>

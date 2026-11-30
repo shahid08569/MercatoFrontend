@@ -23,6 +23,18 @@ export interface MarketplaceCategory {
   iconPath: string;
 }
 
+// AdminCategoryDto interface (BackendCategoryDto ke neeche add karein):
+export interface AdminCategoryDto {
+  id: string;
+  name: string;
+  slug: string;
+  imageUrl?: string | null;
+  parentCategoryId?: string | null;
+  isActive: boolean;
+  showOnLanding: boolean;
+  productCount: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class CategoryService {
   private readonly http = inject(HttpClient);
@@ -78,5 +90,36 @@ export class CategoryService {
           this._categories.set([]);
         }
       });
+  }
+
+  // Admin-specific methods for category management
+    getAllForAdmin() {
+    return this.http.get<ApiResponse<AdminCategoryDto[]>>(`${environment.apiUrl}/categories/admin`);
+  }
+
+  createCategory(formData: FormData) {
+    return this.http.post<ApiResponse<AdminCategoryDto>>(`${environment.apiUrl}/categories`, formData);
+  }
+
+  updateCategory(id: string, formData: FormData) {
+    return this.http.put<ApiResponse<AdminCategoryDto>>(`${environment.apiUrl}/categories/${id}`, formData);
+  }
+
+  toggleShowOnLanding(id: string) {
+    return this.http.patch<ApiResponse<boolean>>(`${environment.apiUrl}/categories/${id}/toggle-landing`, {});
+  }
+
+  toggleActive(id: string) {
+    return this.http.patch<ApiResponse<boolean>>(`${environment.apiUrl}/categories/${id}/toggle`, {});
+  }
+
+  deleteCategory(id: string) {
+    return this.http.delete<ApiResponse<boolean>>(`${environment.apiUrl}/categories/${id}`);
+  }
+
+  resolveImageUrl(imageUrl?: string | null): string | null {
+    if (!imageUrl) return null;
+    const base = environment.apiUrl.replace('/api/v1', '');
+    return imageUrl.startsWith('http') ? imageUrl : `${base}${imageUrl}`;
   }
 }

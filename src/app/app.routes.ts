@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { roleGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -15,6 +16,28 @@ export const routes: Routes = [
     path: 'auth/register',
     loadComponent: () =>
       import('./features/auth/register/register').then((m) => m.Register)
+  },
+    {
+    path: 'admin',
+    canActivate: [roleGuard(['SuperAdmin'])],
+    loadComponent: () =>
+      import('./features/admin/layout/admin-layout/admin-layout').then((m) => m.AdminLayout),
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./features/admin/pages/dashboard/admin-dashboard/admin-dashboard').then(
+            (m) => m.AdminDashboard
+          )
+      },
+      {
+        path: 'homepage/categories',
+        loadComponent: () =>
+          import(
+            './features/admin/pages/homepage-categories/admin-homepage-categories/admin-homepage-categories'
+          ).then((m) => m.AdminHomepageCategories)
+      }
+    ]
   },
   {
     path: '**',

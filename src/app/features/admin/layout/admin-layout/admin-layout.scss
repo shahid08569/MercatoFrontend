@@ -1,0 +1,56 @@
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.admin-dark {
+  background-color: #0b0f19 !important;
+  color: #f1f5f9 !important;
+
+  aside,
+  header {
+    background-color: #111827 !important;
+    border-color: #1e293b !important;
+    color: #cbd5e1 !important;
+  }
+
+  ::ng-deep .bg-white {
+    background-color: #151c2c !important;
+    border-color: #1e293b !important;
+  }
+
+  ::ng-deep .bg-slate-50 {
+    background-color: #0f172a !important;
+  }
+
+  ::ng-deep .text-slate-950,
+  ::ng-deep .text-slate-900,
+  ::ng-deep .text-slate-800 {
+    color: #f8fafc !important;
+  }
+
+  ::ng-deep .text-slate-700,
+  ::ng-deep .text-slate-600,
+  ::ng-deep .text-slate-500 {
+    color: #94a3b8 !important;
+  }
+
+  ::ng-deep .border-slate-200,
+  ::ng-deep .border-slate-100,
+  ::ng-deep .divide-slate-100 > :not(:last-child) {
+    border-color: #1e293b !important;
+  }
+
+  ::ng-deep input[type="text"],
+  ::ng-deep input[type="email"],
+  ::ng-deep input[type="number"],
+  ::ng-deep select {
+    background-color: #0b0f19 !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+}
